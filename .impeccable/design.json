@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T14:03:32Z",
+  "title": "Design System: Lupa",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Lupa Green",
+        "canonical": "#0b5a44",
+        "tonalRamp": [
+          "#001008",
+          "#032d20",
+          "#184d3c",
+          "#306f59",
+          "#52917a",
+          "#7eb29e",
+          "#aad4c3",
+          "#d6f8ea"
+        ],
+        "purpose": "Actions, focus ring, logo, selected chip border."
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Lupa Green (dark mode)",
+        "canonical": "#3fbf8f",
+        "tonalRamp": [
+          "#001304",
+          "#003119",
+          "#005233",
+          "#00764e",
+          "#1a996e",
+          "#60ba94",
+          "#95dbbb",
+          "#c7fde3"
+        ],
+        "purpose": "Dark-mode partner of Lupa Green."
+      },
+      "primary-text": {
+        "role": "primary",
+        "displayName": "Lupa Green Text",
+        "canonical": "#0b5a44",
+        "tonalRamp": [
+          "#001008",
+          "#032d20",
+          "#184d3c",
+          "#306f59",
+          "#52917a",
+          "#7eb29e",
+          "#aad4c3",
+          "#d6f8ea"
+        ],
+        "purpose": "Green as text or icon color."
+      },
+      "primary-text-dark": {
+        "role": "primary",
+        "displayName": "Lupa Green Text (dark mode)",
+        "canonical": "#62d3a6",
+        "tonalRamp": [
+          "#001205",
+          "#00301b",
+          "#005135",
+          "#007550",
+          "#2a9871",
+          "#66b896",
+          "#98dabc",
+          "#cafce4"
+        ],
+        "purpose": "Lifted for AA on dark ground."
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "On Green",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "purpose": "Text on primary buttons."
+      },
+      "on-primary-dark": {
+        "role": "primary",
+        "displayName": "On Green (dark mode)",
+        "canonical": "#05140f",
+        "tonalRamp": [
+          "#060d0a",
+          "#1e2824",
+          "#384540",
+          "#55665f",
+          "#768780",
+          "#9aa9a3",
+          "#c0cdc8",
+          "#e7f1ed"
+        ],
+        "purpose": "Near-black text on the jade button."
+      },
+      "mint-tint": {
+        "role": "primary",
+        "displayName": "Mint Tint",
+        "canonical": "#e5f1eb",
+        "tonalRamp": [
+          "#080c0a",
+          "#212724",
+          "#3c4440",
+          "#5a645f",
+          "#7b8580",
+          "#9fa7a3",
+          "#c4cbc7",
+          "#eaf0ed"
+        ],
+        "purpose": "Every selected state fill."
+      },
+      "mint-tint-dark": {
+        "role": "primary",
+        "displayName": "Mint Tint (dark mode)",
+        "canonical": "#14261f",
+        "tonalRamp": [
+          "#060d0a",
+          "#1d2823",
+          "#374640",
+          "#54665e",
+          "#74887f",
+          "#99aaa2",
+          "#bfcdc7",
+          "#e6f2ed"
+        ],
+        "purpose": "Selected state fill in dark mode."
+      },
+      "employer-green": {
+        "role": "primary",
+        "displayName": "Employer Green",
+        "canonical": "#08402f",
+        "tonalRamp": [
+          "#000f08",
+          "#0e2b21",
+          "#264a3c",
+          "#3e6c5a",
+          "#5f8e7b",
+          "#88af9f",
+          "#b1d2c4",
+          "#dcf6ea"
+        ],
+        "purpose": "The one full-bleed dark band."
+      },
+      "employer-board": {
+        "role": "primary",
+        "displayName": "Employer Board",
+        "canonical": "#0c4a37",
+        "tonalRamp": [
+          "#000f08",
+          "#0b2c21",
+          "#224b3c",
+          "#3a6d5a",
+          "#5b8f7a",
+          "#85b09e",
+          "#afd3c3",
+          "#daf6ea"
+        ],
+        "purpose": "Inset kanban board on the employer band."
+      },
+      "employer-ink": {
+        "role": "primary",
+        "displayName": "Employer Ink",
+        "canonical": "#eaf4ef",
+        "tonalRamp": [
+          "#090c0a",
+          "#222624",
+          "#3d4441",
+          "#5b635f",
+          "#7c8580",
+          "#a0a7a3",
+          "#c5cbc8",
+          "#ebf0ed"
+        ],
+        "purpose": "Body text on the employer band."
+      },
+      "employer-muted": {
+        "role": "primary",
+        "displayName": "Employer Muted",
+        "canonical": "#b9d3c8",
+        "tonalRamp": [
+          "#050d0a",
+          "#1b2823",
+          "#35463f",
+          "#51675e",
+          "#72887f",
+          "#97aaa2",
+          "#bdcec7",
+          "#e5f2ec"
+        ],
+        "purpose": "Secondary text and captions on the employer band."
+      },
+      "employer-check": {
+        "role": "primary",
+        "displayName": "Employer Check",
+        "canonical": "#7fe0b6",
+        "tonalRamp": [
+          "#001205",
+          "#002f1c",
+          "#005035",
+          "#087351",
+          "#3b9672",
+          "#6fb697",
+          "#9fd8bd",
+          "#cefbe5"
+        ],
+        "purpose": "Check icons on the employer band."
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "purpose": "Page ground, inputs, cards."
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper (dark mode)",
+        "canonical": "#0d1110",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#232625",
+          "#3f4342",
+          "#5e6261",
+          "#7f8482",
+          "#a2a6a5",
+          "#c6cac9",
+          "#ecefee"
+        ],
+        "purpose": "Dark page ground."
+      },
+      "warm-surface": {
+        "role": "neutral",
+        "displayName": "Warm Surface",
+        "canonical": "#f6f6f3",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeed"
+        ],
+        "purpose": "Alternating bands, panel shell, hover fill."
+      },
+      "warm-surface-dark": {
+        "role": "neutral",
+        "displayName": "Warm Surface (dark mode)",
+        "canonical": "#151a18",
+        "tonalRamp": [
+          "#090c0b",
+          "#232625",
+          "#3f4341",
+          "#5d6360",
+          "#7e8481",
+          "#a1a6a4",
+          "#c6cac8",
+          "#ecefee"
+        ]
+      },
+      "warm-surface-2": {
+        "role": "neutral",
+        "displayName": "Warm Surface 2",
+        "canonical": "#eeeee9",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#42423f",
+          "#61615d",
+          "#83837e",
+          "#a5a5a2",
+          "#c9c9c6",
+          "#efefec"
+        ],
+        "purpose": "Neutral tags, pressed toggle, bar tracks."
+      },
+      "warm-surface-2-dark": {
+        "role": "neutral",
+        "displayName": "Warm Surface 2 (dark mode)",
+        "canonical": "#1c2220",
+        "tonalRamp": [
+          "#090c0b",
+          "#222625",
+          "#3e4342",
+          "#5c6361",
+          "#7d8482",
+          "#a1a7a4",
+          "#c5cac9",
+          "#ebefee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111418",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4246",
+          "#5e6166",
+          "#7f8388",
+          "#a2a5aa",
+          "#c7c9cd",
+          "#eceff2"
+        ],
+        "purpose": "Headings and primary text."
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark mode)",
+        "canonical": "#eef1ef",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242524",
+          "#414241",
+          "#5f6260",
+          "#808381",
+          "#a3a6a4",
+          "#c8cac8",
+          "#edefee"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#4a5250",
+        "tonalRamp": [
+          "#090c0b",
+          "#222625",
+          "#3d4342",
+          "#5b6361",
+          "#7c8482",
+          "#a0a7a5",
+          "#c5cbc9",
+          "#ebf0ee"
+        ],
+        "purpose": "Ledes, descriptions, nav links."
+      },
+      "ink-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Ink Secondary (dark mode)",
+        "canonical": "#a9b2ae",
+        "tonalRamp": [
+          "#090c0b",
+          "#222624",
+          "#3e4441",
+          "#5c6360",
+          "#7d8481",
+          "#a0a7a4",
+          "#c5cbc8",
+          "#ebf0ee"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary",
+        "canonical": "#6b7370",
+        "tonalRamp": [
+          "#090c0b",
+          "#222625",
+          "#3e4341",
+          "#5c6360",
+          "#7d8481",
+          "#a0a7a4",
+          "#c5cbc8",
+          "#ebf0ee"
+        ],
+        "purpose": "Placeholders, timestamps, fact labels, salary not given."
+      },
+      "ink-tertiary-dark": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary (dark mode)",
+        "canonical": "#86908c",
+        "tonalRamp": [
+          "#090c0b",
+          "#212624",
+          "#3d4441",
+          "#5b6460",
+          "#7c8581",
+          "#9fa7a4",
+          "#c4cbc8",
+          "#eaf0ee"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e4e4de",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252522",
+          "#42423e",
+          "#62625d",
+          "#83837e",
+          "#a5a5a1",
+          "#c9c9c6",
+          "#efefec"
+        ],
+        "purpose": "Dividers and card borders."
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark mode)",
+        "canonical": "#262d2a",
+        "tonalRamp": [
+          "#090c0b",
+          "#222624",
+          "#3e4441",
+          "#5c6360",
+          "#7d8481",
+          "#a0a7a4",
+          "#c5cbc8",
+          "#ebf0ee"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#d4d5ce",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252522",
+          "#42423e",
+          "#61625c",
+          "#82837d",
+          "#a5a6a0",
+          "#c9cac5",
+          "#eeefeb"
+        ],
+        "purpose": "Interactive outlines."
+      },
+      "hairline-strong-dark": {
+        "role": "neutral",
+        "displayName": "Hairline Strong (dark mode)",
+        "canonical": "#333b38",
+        "tonalRamp": [
+          "#090c0b",
+          "#222624",
+          "#3d4441",
+          "#5b6360",
+          "#7c8581",
+          "#a0a7a4",
+          "#c4cbc8",
+          "#ebf0ee"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Amber",
+        "canonical": "#8a5a00",
+        "tonalRamp": [
+          "#180600",
+          "#381e00",
+          "#5c3900",
+          "#83570c",
+          "#a67837",
+          "#c59d68",
+          "#e5c398",
+          "#ffeac8"
+        ],
+        "purpose": "Planned status text."
+      },
+      "amber-dark": {
+        "role": "secondary",
+        "displayName": "Amber (dark mode)",
+        "canonical": "#e8b456",
+        "tonalRamp": [
+          "#180600",
+          "#391e00",
+          "#5d3a00",
+          "#835800",
+          "#a7791b",
+          "#c69e5a",
+          "#e5c48d",
+          "#ffebc0"
+        ]
+      },
+      "amber-tint": {
+        "role": "secondary",
+        "displayName": "Amber Tint",
+        "canonical": "#fbf1dc",
+        "tonalRamp": [
+          "#0e0b05",
+          "#29241b",
+          "#484134",
+          "#686050",
+          "#8a8170",
+          "#aca495",
+          "#cfc9bc",
+          "#f3eee4"
+        ],
+        "purpose": "Planned status fill."
+      },
+      "amber-tint-dark": {
+        "role": "secondary",
+        "displayName": "Amber Tint (dark mode)",
+        "canonical": "#2a2114",
+        "tonalRamp": [
+          "#0e0a06",
+          "#2a241c",
+          "#484136",
+          "#696052",
+          "#8b8172",
+          "#ada497",
+          "#d0c8bd",
+          "#f4ede5"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#260000",
+          "#4f0000",
+          "#7c130e",
+          "#ab2c23",
+          "#d35245",
+          "#f08072",
+          "#ffad9f",
+          "#ffd9cd"
+        ],
+        "purpose": "Form validation text."
+      },
+      "error-dark": {
+        "role": "error",
+        "displayName": "Error (dark mode)",
+        "canonical": "#ff8a80",
+        "tonalRamp": [
+          "#210000",
+          "#480b0b",
+          "#722320",
+          "#9f3c37",
+          "#c55f57",
+          "#e38880",
+          "#ffb2aa",
+          "#ffddd6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single hero headline per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, list-item and anatomy headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One paragraph under a headline, 42 to 52ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text and all inputs."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "List metadata, facts, footer links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, fact labels, status pills, language toggle; sentence case."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ambient",
+        "value": "0 1px 2px rgb(17 20 24/.05), 0 8px 24px -8px rgb(17 20 24/.12)",
+        "purpose": "Search bar, results panel, offer card, timezone box, alert form."
+      },
+      {
+        "name": "board-lift",
+        "value": "0 20px 50px -20px rgb(0 0 0/.5)",
+        "purpose": "Kanban board on the employer band only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-fast",
+        "value": "150ms ease",
+        "purpose": "Background, border and transform on buttons, chips and anatomy points."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Button :active."
+      },
+      {
+        "name": "detail-crossfade",
+        "value": "opacity 200ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Swapping the selected offer detail."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none",
+        "purpose": "All transitions off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1080px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      },
+      {
+        "name": "narrow",
+        "value": "440px"
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--g); outline-offset: 2px",
+      "purpose": "Global focus-visible ring."
+    },
+    "cssVariables": {
+      "source": "design/homepage.html :root",
+      "map": {
+        "--bg": "paper",
+        "--sf": "warm-surface",
+        "--sf2": "warm-surface-2",
+        "--ink": "ink",
+        "--ink2": "ink-secondary",
+        "--ink3": "ink-tertiary",
+        "--line": "hairline",
+        "--line2": "hairline-strong",
+        "--g": "primary",
+        "--g-ink": "on-primary",
+        "--g-deep": "employer-green",
+        "--g-tint": "mint-tint",
+        "--g-text": "primary-text",
+        "--warn": "amber",
+        "--warn-tint": "amber-tint",
+        "--sh": "shadows.ambient"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Lupa Green action; one per decision point.",
+      "html": "<button class=\"ds-btn ds-btn-p\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m20 20-4.2-4.2\"/></svg>Procurar ofertas</button>",
+      "css": ":host{--bg:light-dark(#ffffff,#0d1110);--sf:light-dark(#f6f6f3,#151a18);--sf2:light-dark(#eeeee9,#1c2220);--ink:light-dark(#111418,#eef1ef);--ink2:light-dark(#4a5250,#a9b2ae);--ink3:light-dark(#6b7370,#86908c);--line:light-dark(#e4e4de,#262d2a);--line2:light-dark(#d4d5ce,#333b38);--g:light-dark(#0b5a44,#3fbf8f);--g-ink:light-dark(#ffffff,#05140f);--g-deep:#08402f;--g-tint:light-dark(#e5f1eb,#14261f);--g-text:light-dark(#0b5a44,#62d3a6);--warn:light-dark(#8a5a00,#e8b456);--warn-tint:light-dark(#fbf1dc,#2a2114);--sh:0 1px 2px rgb(17 20 24/.05),0 8px 24px -8px rgb(17 20 24/.12)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;border-radius:10px;padding:0 18px;min-height:44px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .15s} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:2px solid var(--g);outline-offset:2px} .ds-btn-p{background:var(--g);color:var(--g-ink)} .ds-btn-p:hover{background:color-mix(in srgb,var(--g) 88%,#000)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined alternative action.",
+      "html": "<button class=\"ds-btn ds-btn-s\">Ver todas as ofertas</button>",
+      "css": ":host{--bg:light-dark(#ffffff,#0d1110);--sf:light-dark(#f6f6f3,#151a18);--sf2:light-dark(#eeeee9,#1c2220);--ink:light-dark(#111418,#eef1ef);--ink2:light-dark(#4a5250,#a9b2ae);--ink3:light-dark(#6b7370,#86908c);--line:light-dark(#e4e4de,#262d2a);--line2:light-dark(#d4d5ce,#333b38);--g:light-dark(#0b5a44,#3fbf8f);--g-ink:light-dark(#ffffff,#05140f);--g-deep:#08402f;--g-tint:light-dark(#e5f1eb,#14261f);--g-text:light-dark(#0b5a44,#62d3a6);--warn:light-dark(#8a5a00,#e8b456);--warn-tint:light-dark(#fbf1dc,#2a2114);--sh:0 1px 2px rgb(17 20 24/.05),0 8px 24px -8px rgb(17 20 24/.12)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;border-radius:10px;padding:0 18px;min-height:44px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .15s} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:2px solid var(--g);outline-offset:2px} .ds-btn-s{background:var(--bg);color:var(--ink);border-color:var(--line2)} .ds-btn-s:hover{border-color:var(--ink3)}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Low-emphasis nav action such as Entrar.",
+      "html": "<button class=\"ds-btn ds-btn-q\">Entrar</button>",
+      "css": ":host{--bg:light-dark(#ffffff,#0d1110);--sf:light-dark(#f6f6f3,#151a18);--sf2:light-dark(#eeeee9,#1c2220);--ink:light-dark(#111418,#eef1ef);--ink2:light-dark(#4a5250,#a9b2ae);--ink3:light-dark(#6b7370,#86908c);--line:light-dark(#e4e4de,#262d2a);--line2:light-dark(#d4d5ce,#333b38);--g:light-dark(#0b5a44,#3fbf8f);--g-ink:light-dark(#ffffff,#05140f);--g-deep:#08402f;--g-tint:light-dark(#e5f1eb,#14261f);--g-text:light-dark(#0b5a44,#62d3a6);--warn:light-dark(#8a5a00,#e8b456);--warn-tint:light-dark(#fbf1dc,#2a2114);--sh:0 1px 2px rgb(17 20 24/.05),0 8px 24px -8px rgb(17 20 24/.12)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;border-radius:10px;padding:0 18px;min-height:44px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .15s} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:2px solid var(--g);outline-offset:2px} .ds-btn-q{background:transparent;color:var(--ink)} .ds-btn-q:hover{background:var(--sf)}"
+    },
+    {
+      "name": "Search Bar",
+      "kind": "input",
+      "refersTo": "search-bar",
+      "description": "What and where fields stacked in one shell with the primary action.",
+      "html": "<form class=\"ds-search\" onsubmit=\"return false\"><div class=\"ds-field\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m20 20-4.2-4.2\"/></svg><div style=\"flex:1\"><label for=\"dsq\">O quê</label><input id=\"dsq\" placeholder=\"Função, empresa ou competência\"></div></div><div class=\"ds-sep\"></div><div class=\"ds-field\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.3\"/></svg><div style=\"flex:1\"><label for=\"dsw\">Onde</label><input id=\"dsw\" placeholder=\"Cidade, distrito ou remoto\"></div></div><button class=\"ds-sbtn\" type=\"submit\">Procurar ofertas</button></form>",
+      "css": ":host{--bg:light-dark(#ffffff,#0d1110);--sf:light-dark(#f6f6f3,#151a18);--sf2:light-dark(#eeeee9,#1c2220);--ink:light-dark(#111418,#eef1ef);--ink2:light-dark(#4a5250,#a9b2ae);--ink3:light-dark(#6b7370,#86908c);--line:light-dark(#e4e4de,#262d2a);--line2:light-dark(#d4d5ce,#333b38);--g:light-dark(#0b5a44,#3fbf8f);--g-ink:light-dark(#ffffff,#05140f);--g-deep:#08402f;--g-tint:light-dark(#e5f1eb,#14261f);--g-text:light-dark(#0b5a44,#62d3a6);--warn:light-dark(#8a5a00,#e8b456);--warn-tint:light-dark(#fbf1dc,#2a2114);--sh:0 1px 2px rgb(17 20 24/.05),0 8px 24px -8px rgb(17 20 24/.12)} .ds-search{max-width:420px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--sh);padding:6px;display:grid;gap:4px;font-family:\"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif} .ds-field{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;color:var(--ink3)} .ds-field:focus-within{background:var(--sf)} .ds-field label{display:block;font-size:12px;font-weight:600;color:var(--ink2)} .ds-field input{display:block;width:100%;font:16px \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;border:0;background:transparent;color:var(--ink);outline:none;padding:1px 0;caret-color:var(--g)} .ds-field input::placeholder{color:var(--ink3)} .ds-sep{height:1px;background:var(--line);margin:0 12px} .ds-sbtn{min-height:48px;margin:2px;font:600 15px \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;border-radius:10px;border:0;background:var(--g);color:var(--g-ink);cursor:pointer;transition:background .15s} .ds-sbtn:hover{background:color-mix(in srgb,var(--g) 88%,#000)} .ds-sbtn:focus-visible{outline:2px solid var(--g);outline-offset:2px}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Quick filter; selected state is Mint Tint with green text and border.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Remoto</button><button class=\"ds-chip\" aria-pressed=\"false\">Com salário</button><button class=\"ds-chip\" aria-pressed=\"false\">Part-time</button></div>",
+      "css": ":host{--bg:light-dark(#ffffff,#0d1110);--sf:light-dark(#f6f6f3,#151a18);--sf2:light-dark(#eeeee9,#1c2220);--ink:light-dark(#111418,#eef1ef);--ink2:light-dark(#4a5250,#a9b2ae);--ink3:light-dark(#6b7370,#86908c);--line:light-dark(#e4e4de,#262d2a);--line2:light-dark(#d4d5ce,#333b38);--g:light-dark(#0b5a44,#3fbf8f);--g-ink:light-dark(#ffffff,#05140f);--g-deep:#08402f;--g-tint:light-dark(#e5f1eb,#14261f);--g-text:light-dark(#0b5a44,#62d3a6);--warn:light-dark(#8a5a00,#e8b456);--warn-tint:light-dark(#fbf1dc,#2a2114);--sh:0 1px 2px rgb(17 20 24/.05),0 8px 24px -8px rgb(17 20 24/.12)} .ds-chips{display:flex;flex-wrap:wrap;gap:8px} .ds-chip{font:500 14px \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;transition:background .15s,border-color .15s} .ds-chip:hover{border-color:var(--ink3)} .ds-chip:focus-visible{outline:2px solid var(--g);outline-offset:2px} .ds-chip[aria-pressed=true]{background:var(--g-tint);border-color:var(--g);color:var(--g-text)}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Sticky translucent bar with logo, links, PT/EN toggle and actions.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><circle cx=\"14\" cy=\"14\" r=\"14\" fill=\"var(--g)\"/><rect x=\"10.6\" y=\"5.5\" width=\"4.6\" height=\"17\" rx=\"2.3\" fill=\"var(--g-ink)\"/><path d=\"M19.4 7.6a8.2 8.2 0 0 1 2.4 4.6\" stroke=\"var(--g-ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" opacity=\".75\"/></svg>lupa</a><div class=\"ds-links\"><a href=\"#\">Ofertas</a><a href=\"#\">Remoto</a><a href=\"#\">Para empresas</a></div><div class=\"ds-lang\"><button aria-pressed=\"true\">PT</button><button aria-pressed=\"false\">EN</button></div><a class=\"ds-post\" href=\"#\">Publicar oferta</a></nav>",
+      "css": ":host{--bg:light-dark(#ffffff,#0d1110);--sf:light-dark(#f6f6f3,#151a18);--sf2:light-dark(#eeeee9,#1c2220);--ink:light-dark(#111418,#eef1ef);--ink2:light-dark(#4a5250,#a9b2ae);--ink3:light-dark(#6b7370,#86908c);--line:light-dark(#e4e4de,#262d2a);--line2:light-dark(#d4d5ce,#333b38);--g:light-dark(#0b5a44,#3fbf8f);--g-ink:light-dark(#ffffff,#05140f);--g-deep:#08402f;--g-tint:light-dark(#e5f1eb,#14261f);--g-text:light-dark(#0b5a44,#62d3a6);--warn:light-dark(#8a5a00,#e8b456);--warn-tint:light-dark(#fbf1dc,#2a2114);--sh:0 1px 2px rgb(17 20 24/.05),0 8px 24px -8px rgb(17 20 24/.12)} .ds-nav{display:flex;align-items:center;gap:24px;height:64px;padding:0 20px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);font-family:\"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif} .ds-logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)} .ds-links{display:flex;gap:22px;font-size:15px} .ds-links a{color:var(--ink2);text-decoration:none} .ds-links a:hover{color:var(--ink)} .ds-lang{margin-left:auto;display:flex;border:1px solid var(--line2);border-radius:8px;padding:2px} .ds-lang button{font:600 12px \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;border:0;background:none;color:var(--ink3);padding:5px 8px;border-radius:6px;cursor:pointer} .ds-lang button[aria-pressed=true]{background:var(--sf2);color:var(--ink)} .ds-post{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--g);color:var(--g-ink);font:600 15px \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;text-decoration:none} .ds-post:hover{background:color-mix(in srgb,var(--g) 88%,#000)} .ds-nav a:focus-visible,.ds-nav button:focus-visible{outline:2px solid var(--g);outline-offset:2px}"
+    },
+    {
+      "name": "Job Row",
+      "kind": "custom",
+      "refersTo": "job-row-selected",
+      "description": "Ruled result row: title, company, tabular salary or not-given note, tags, age.",
+      "html": "<div class=\"ds-list\"><button class=\"ds-job\" aria-selected=\"true\"><div class=\"ds-t\">Product Designer Sénior</div><div class=\"ds-c\">Nórdica Labs · Remoto, Europa</div><div class=\"ds-row\"><span class=\"ds-sal\">58 000–72 000 €/ano</span><span class=\"ds-tag ds-v\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.2 4.2L19 7\"/></svg>Verificada</span></div><span class=\"ds-age\">há 1 dia</span></button><button class=\"ds-job\" aria-selected=\"false\"><div class=\"ds-t\">Técnico de Manutenção</div><div class=\"ds-c\">Exemplo Indústria · Braga</div><div class=\"ds-row\"><span class=\"ds-nosal\">Salário não indicado</span><span class=\"ds-tag\">Via Jooble</span></div><span class=\"ds-age\">há 3 dias</span></button></div>",
+      "css": ":host{--bg:light-dark(#ffffff,#0d1110);--sf:light-dark(#f6f6f3,#151a18);--sf2:light-dark(#eeeee9,#1c2220);--ink:light-dark(#111418,#eef1ef);--ink2:light-dark(#4a5250,#a9b2ae);--ink3:light-dark(#6b7370,#86908c);--line:light-dark(#e4e4de,#262d2a);--line2:light-dark(#d4d5ce,#333b38);--g:light-dark(#0b5a44,#3fbf8f);--g-ink:light-dark(#ffffff,#05140f);--g-deep:#08402f;--g-tint:light-dark(#e5f1eb,#14261f);--g-text:light-dark(#0b5a44,#62d3a6);--warn:light-dark(#8a5a00,#e8b456);--warn-tint:light-dark(#fbf1dc,#2a2114);--sh:0 1px 2px rgb(17 20 24/.05),0 8px 24px -8px rgb(17 20 24/.12)} .ds-list{max-width:420px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);font-family:\"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;color:var(--ink)} .ds-job{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px;cursor:pointer;position:relative} .ds-job:last-child{border-bottom:0} .ds-job:hover{background:var(--sf)} .ds-job:focus-visible{outline:2px solid var(--g);outline-offset:-2px} .ds-job[aria-selected=true]{background:var(--g-tint)} .ds-t{font-weight:600;font-size:15px;line-height:1.3;padding-right:56px} .ds-c{font-size:13px;color:var(--ink2);margin-top:2px} .ds-row{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:13px;align-items:center} .ds-sal{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap} .ds-nosal{color:var(--ink3);white-space:nowrap} .ds-age{position:absolute;top:14px;right:16px;font-size:12px;color:var(--ink3)} .ds-tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--sf2);color:var(--ink2)} .ds-tag.ds-v{background:var(--g-tint);color:var(--g-text)}"
+    },
+    {
+      "name": "Source Note",
+      "kind": "card",
+      "refersTo": "offer-card",
+      "description": "Inset note crediting where an offer came from.",
+      "html": "<div class=\"ds-src\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/></svg><div>Via Remotive<small>Candidatura no site de origem. O Lupa indica sempre a fonte.</small></div></div>",
+      "css": ":host{--bg:light-dark(#ffffff,#0d1110);--sf:light-dark(#f6f6f3,#151a18);--sf2:light-dark(#eeeee9,#1c2220);--ink:light-dark(#111418,#eef1ef);--ink2:light-dark(#4a5250,#a9b2ae);--ink3:light-dark(#6b7370,#86908c);--line:light-dark(#e4e4de,#262d2a);--line2:light-dark(#d4d5ce,#333b38);--g:light-dark(#0b5a44,#3fbf8f);--g-ink:light-dark(#ffffff,#05140f);--g-deep:#08402f;--g-tint:light-dark(#e5f1eb,#14261f);--g-text:light-dark(#0b5a44,#62d3a6);--warn:light-dark(#8a5a00,#e8b456);--warn-tint:light-dark(#fbf1dc,#2a2114);--sh:0 1px 2px rgb(17 20 24/.05),0 8px 24px -8px rgb(17 20 24/.12)} .ds-src{max-width:420px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;font:14px/1.55 \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;color:var(--ink);display:flex;gap:10px;align-items:flex-start} .ds-src svg{margin-top:2px;color:var(--g-text);flex:none} .ds-src small{display:block;color:var(--ink2);font-size:13px;margin-top:2px}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-planned",
+      "description": "Live versus planned status for sources and features.",
+      "html": "<div style=\"display:flex;gap:8px\"><span class=\"ds-st ds-on\">Base</span><span class=\"ds-st ds-next\">Previsto</span></div>",
+      "css": ":host{--bg:light-dark(#ffffff,#0d1110);--sf:light-dark(#f6f6f3,#151a18);--sf2:light-dark(#eeeee9,#1c2220);--ink:light-dark(#111418,#eef1ef);--ink2:light-dark(#4a5250,#a9b2ae);--ink3:light-dark(#6b7370,#86908c);--line:light-dark(#e4e4de,#262d2a);--line2:light-dark(#d4d5ce,#333b38);--g:light-dark(#0b5a44,#3fbf8f);--g-ink:light-dark(#ffffff,#05140f);--g-deep:#08402f;--g-tint:light-dark(#e5f1eb,#14261f);--g-text:light-dark(#0b5a44,#62d3a6);--warn:light-dark(#8a5a00,#e8b456);--warn-tint:light-dark(#fbf1dc,#2a2114);--sh:0 1px 2px rgb(17 20 24/.05),0 8px 24px -8px rgb(17 20 24/.12)} .ds-st{font:600 12px \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif;padding:3px 9px;border-radius:6px;white-space:nowrap} .ds-on{background:var(--g-tint);color:var(--g-text)} .ds-next{background:var(--warn-tint);color:var(--warn)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Honest Listing",
+    "overview": "Lupa plays the job-board category straight and wins on craft. The page is a working instrument before it is a pitch: a real search bar, real-looking results, a selected offer whose facts are laid out the same way every time. The system is white ground, near-black ink, warm grey surfaces and one deep Lupa green that carries every action, every selection and one full-bleed employer band. Nothing is themed or costumed; the premium is in the tightness of the type, the restraint of the color and the consistency of the offer anatomy.\n\nDensity is medium: generous section rhythm (56 to 104px between bands) around compact, information-rich panels. Depth is quiet: hairlines first, a soft two-layer ambient shadow under the few objects that are meant to be picked up (search bar, results panel, offer card). Motion is functional and brief: hover tints, a 1px press, a 200ms crossfade when the selected offer changes.\n\nEvery surface works in pt-PT and English and in light and dark; tokens are defined as light/dark pairs and the interface must hold its layout under the longer of the two languages.",
+    "keyCharacteristics": [
+      "One brand hue (deep Lupa green) for actions, selection and the employer band; everything else is ink and warm neutrals.",
+      "Hanken Grotesk throughout, 700 with tight negative tracking for headlines, 400 body at 1.55.",
+      "Hairline borders and warm-grey surface steps carry structure; shadows are soft and rare.",
+      "Drawn 1.6px line icons, always inline SVG.",
+      "Every sample offer shows salary (or says it is not given), source and date in the same places."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "body": "Green means action, selection, verification or the employer band. If an element is green and none of those, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Selection Is Mint Rule",
+        "body": "Every selected state (chip, job row, verified tag, toggle) uses Mint Tint fill with Lupa Green Text; never a solid green fill, which is reserved for primary buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light/Dark Pair Rule",
+        "body": "Every color is declared as a light/dark pair on `:root` (via `light-dark()`); the only fixed values are the employer band family, which reads as dark in both modes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Salaries and times use `font-variant-numeric: tabular-nums` and never wrap (`white-space: nowrap`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels, buttons and section headings are sentence case at normal tracking; the system has no uppercase tracked labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline First Rule",
+        "body": "Reach for a 1px Hairline before a shadow. A shadow means \"this is a working object\", not \"this is a card\".",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Lupa Green for actions, selection, verification and the employer band only (The One Green Rule).",
+      "Do show salary, source and date on every offer in the same positions; when salary is missing say so in Ink Tertiary rather than hiding the row.",
+      "Do label all demonstration content as sample (\"Exemplo\", \"de exemplo\") in Ink Tertiary or a neutral tag.",
+      "Do use Mint Tint plus Lupa Green Text for every selected state.",
+      "Do separate list items with 1px Hairlines and reserve the Ambient shadow for working objects.",
+      "Do declare every new color as a light/dark pair and check AA contrast in both modes.",
+      "Do keep targets at 44px minimum and inputs at 16px.",
+      "Do use drawn 1.6px line icons as inline SVG."
+    ],
+    "donts": [
+      "Don't add a second accent hue; amber is a status color, not decoration.",
+      "Don't use solid green fills for selected chips or rows; solid green is a button.",
+      "Don't place uppercase tracked labels above headings; headings stand on their own.",
+      "Don't use hard offset or heavy drop shadows outside the employer board.",
+      "Don't invent counts, customer logos, partner claims or press to fill space.",
+      "Don't let any grid track fall back to `auto` sizing that lets long pt-PT text push the page wider than the viewport."
+    ]
+  }
+}

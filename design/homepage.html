@@ -1,0 +1,482 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Lupa Homepage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1110);--sf:light-dark(#f6f6f3,#151a18);--sf2:light-dark(#eeeee9,#1c2220);
+--ink:light-dark(#111418,#eef1ef);--ink2:light-dark(#4a5250,#a9b2ae);--ink3:light-dark(#6b7370,#86908c);
+--line:light-dark(#e4e4de,#262d2a);--line2:light-dark(#d4d5ce,#333b38);
+--g:light-dark(#0b5a44,#3fbf8f);--g-ink:light-dark(#ffffff,#05140f);--g-deep:#08402f;--g-tint:light-dark(#e5f1eb,#14261f);--g-text:light-dark(#0b5a44,#62d3a6);
+--warn:light-dark(#8a5a00,#e8b456);--warn-tint:light-dark(#fbf1dc,#2a2114);
+--sh:0 1px 2px rgb(17 20 24/.05),0 8px 24px -8px rgb(17 20 24/.12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;overflow-x:clip;caret-color:var(--g);-webkit-font-smoothing:antialiased}
+::selection{background:var(--g-tint);color:var(--ink)}
+*{scrollbar-color:var(--line2) transparent;scrollbar-width:thin}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,68px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(28px,3.4vw,44px);font-weight:700;letter-spacing:-.03em}
+h3{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+p{margin:0}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px "Hanken Grotesk",sans-serif;border-radius:10px;padding:0 18px;min-height:44px;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--g);color:var(--g-ink)}.btn.p:hover{background:color-mix(in srgb,var(--g) 88%,#000)}
+.btn.s{background:var(--bg);color:var(--ink);border-color:var(--line2)}.btn.s:hover{border-color:var(--ink3)}
+.btn.q{background:transparent;color:var(--ink)}.btn.q:hover{background:var(--sf)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+nav .menu{display:none;padding:0 12px}
+nav:has(.mm:not([hidden])){background:var(--bg);backdrop-filter:none}
+.mm{background:var(--bg);max-width:1240px;margin:0 auto;padding:8px 0 16px;display:grid;gap:2px;border-top:1px solid var(--line)}
+.mm a{text-decoration:none;padding:12px 4px;font-weight:500;font-size:16px;border-bottom:1px solid var(--line)}
+.mm a:last-child{border-bottom:0;color:var(--g-text)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:22px;font-size:15px;color:var(--ink2)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.navr{margin-left:auto;display:flex;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid var(--line2);border-radius:8px;padding:2px}
+.lang button{font:600 12px "Hanken Grotesk";border:0;background:none;color:var(--ink3);padding:5px 8px;border-radius:6px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sf2);color:var(--ink)}
+/* hero */
+.hero{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(48px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
+.lede{font-size:18px;color:var(--ink2);margin-top:18px;max-width:42ch}
+.search{margin-top:28px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--sh);padding:6px;display:grid;gap:4px}
+.field{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;color:var(--ink3)}
+.field:focus-within{background:var(--sf)}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink2)}
+.field input{display:block;width:100%;font:16px "Hanken Grotesk";border:0;background:transparent;color:var(--ink);outline:none;padding:1px 0}
+.field input::placeholder{color:var(--ink3)}
+.search .btn{min-height:48px;margin:2px}
+.sep{height:1px;background:var(--line);margin:0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font:500 14px "Hanken Grotesk";border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink3)}
+.chip[aria-pressed=true]{background:var(--g-tint);border-color:var(--g);color:var(--g-text)}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:14px;color:var(--ink2)}
+.trust span{display:flex;align-items:center;gap:6px}.trust svg{color:var(--g-text);width:16px;height:16px}
+/* results panel */
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--sf);box-shadow:var(--sh);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:0}
+.phead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg);font-size:14px}
+.phead b{font-weight:600}
+.phead select{font:500 13px "Hanken Grotesk";color:var(--ink2);background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.list{border-right:1px solid var(--line);overflow-y:auto;max-height:560px;background:var(--bg)}
+.job{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px;cursor:pointer;position:relative}
+.job:hover{background:var(--sf)}
+.job[aria-selected=true]{background:var(--g-tint)}
+.job .t{font-weight:600;font-size:15px;line-height:1.3}
+.job .c{font-size:13px;color:var(--ink2);margin-top:2px}
+.job .row{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:13px;align-items:center}
+.sal{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nosal{color:var(--ink3);white-space:nowrap}
+.age{position:absolute;top:14px;right:16px;font-size:12px;color:var(--ink3)}
+.job .t{padding-right:48px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--sf2);color:var(--ink2);white-space:nowrap}
+.tag.v{background:var(--g-tint);color:var(--g-text)}
+.tag svg{width:12px;height:12px}
+.more{display:none;width:100%;font:600 14px "Hanken Grotesk";color:var(--g-text);background:var(--bg);border:0;padding:14px;cursor:pointer}
+@media(max-width:720px){.list:not(.all) .more{display:block}}
+.empty{padding:32px 20px;text-align:center;color:var(--ink2);font-size:15px}
+.empty b{display:block;color:var(--ink);margin-bottom:6px}
+.detail{padding:22px;display:flex;flex-direction:column;gap:18px;transition:opacity .2s cubic-bezier(.16,1,.3,1)}
+.detail.fade{opacity:0}
+.dco{display:flex;align-items:center;gap:12px}
+.mono{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;flex:none}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:var(--bg);padding:10px 12px}
+.facts dt{font-size:12px;color:var(--ink3)}.facts dd{margin:2px 0 0;font-weight:600;font-size:14px}
+.src{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.src svg{margin-top:2px;color:var(--g-text)}
+.src small{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
+.dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.ex{font-size:14px;color:var(--ink2)}
+.ex ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+.dact .btn.p{flex:1}
+.save[aria-pressed=true]{color:var(--g-text);border-color:var(--g)}
+.save[aria-pressed=true] svg{fill:currentColor}
+.sample{font-size:13px;color:var(--ink3);margin-top:12px}
+/* anatomy */
+.anat{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:40px}
+.ocard{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--bg);box-shadow:var(--sh);display:grid;gap:16px}
+.hl{border-radius:8px;outline:2px dashed transparent;outline-offset:4px;transition:outline-color .2s}
+.hl.on{outline-color:var(--g)}
+.points{display:grid;gap:4px}
+.pt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;cursor:default;transition:background .15s}
+.pt:hover,.pt:focus-within{background:var(--sf)}
+.pt .n{width:28px;height:28px;border-radius:50%;background:var(--g-tint);color:var(--g-text);display:grid;place-items:center;font-weight:600;font-size:13px}
+.pt p{color:var(--ink2);font-size:15px;margin-top:2px}
+/* categories */
+.cats{display:grid;column-gap:clamp(20px,3vw,40px);grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:36px}
+.cat{display:flex;align-items:center;gap:12px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.cat svg{color:var(--g-text)}
+.cat:hover{color:var(--g-text)}
+.cat span{margin-left:auto;color:var(--ink3);transition:transform .2s}
+.cat:hover span{transform:translateX(3px);color:var(--g-text)}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.sechead p{max-width:52ch;margin-top:12px;color:var(--ink2);font-size:17px}
+/* timezone */
+.tz{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.tzbox{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:22px;box-shadow:var(--sh)}
+.tzrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0}
+.tzrow .nm{font-size:14px;font-weight:500}.tzrow .nm small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+.bar{position:relative;height:28px;border-radius:6px;background:var(--sf2);overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ink3) 45%,transparent);border-radius:6px}
+.bar i.ov{background:var(--g);opacity:.9}
+.scale{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;font-size:12px;color:var(--ink3);margin-top:4px}
+.scale div{display:flex;justify-content:space-between}
+.tzctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tzout{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.tzout b{font-variant-numeric:tabular-nums}
+/* employers */
+.emp{background:var(--g-deep);color:#eaf4ef}
+.emp .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.emp p{color:#b9d3c8;font-size:17px;margin-top:14px;max-width:46ch}
+.emp ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;color:#dcebe4}
+.emp li{display:flex;gap:10px;align-items:flex-start}.emp li svg{color:#7fe0b6;margin-top:3px}
+.emp .btn.p{background:#ffffff;color:#08402f}.emp .btn.p:hover{background:#e5f1eb}
+.emp .btn.s{background:transparent;color:#fff;border-color:rgb(255 255 255/.3)}.emp .btn.s:hover{border-color:#fff}
+.board{background:#0c4a37;border:1px solid rgb(255 255 255/.1);border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;box-shadow:0 20px 50px -20px rgb(0 0 0/.5)}
+.col .kh{margin:0 0 8px;font-size:13px;font-weight:600;color:#b9d3c8;display:flex;justify-content:space-between}
+.cand{background:#f9fbfa;color:#111418;border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px}
+.cand b{display:block;font-size:13.5px}.cand b+span{color:#5a6461;font-size:12px}
+.av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:600;color:#fff;margin-bottom:6px}
+/* sources */
+.srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:36px;border-top:1px solid var(--line)}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.sr p{grid-column:1;color:var(--ink2);font-size:15px}
+.st{grid-column:2;grid-row:1;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;white-space:nowrap;align-self:start}
+.st.on{background:var(--g-tint);color:var(--g-text)}.st.next{background:var(--warn-tint);color:var(--warn)}
+.rule{margin-top:28px;display:flex;gap:10px;align-items:center;font-weight:500}.rule svg{color:var(--g-text)}
+/* alert */
+.alert{background:var(--sf)}
+.alert .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.aform{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;padding:6px;box-shadow:var(--sh)}
+.aform input,.aform select{font:16px "Hanken Grotesk";border:0;background:transparent;color:var(--ink);padding:0 12px;min-height:44px;outline:none}
+.aform select{border-left:1px solid var(--line);font-size:15px}
+.ok{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--g-text);font-weight:500;font-size:15px}
+.err{color:light-dark(#b3261e,#ff8a80);font-size:14px;margin-top:10px}
+/* footer */
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h5{margin:0 0 12px;font-size:13px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--ink2)}
+footer ul a{text-decoration:none}footer ul a:hover{color:var(--ink)}
+footer .wrap.legal{display:flex;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:1080px){.links{display:none}nav .menu{display:inline-flex}.hero .wrap,.emp .wrap,.tz,.anat,.alert .wrap{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.panel{grid-template-columns:minmax(0,1fr);min-height:0}.list{border-right:0;max-height:none}.list .detail{border-bottom:1px solid var(--line);background:var(--sf)}.list:not(.all) .job:nth-of-type(n+5){display:none}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.srcs{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.navr .post{display:none}.sechead{grid-template-columns:minmax(0,1fr)}.aform{grid-template-columns:minmax(0,1fr)}.aform select{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:440px){.cats{grid-template-columns:minmax(0,1fr)}.navr .btn.p{padding:0 12px;font-size:14px}.tzrow,.scale{grid-template-columns:84px minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8 4-8 4-8-4 8-4Z"/><path d="m4 12 8 4 8-4"/><path d="m4 16 8 4 8-4"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20V4Z"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="m19 5-8 8"/><path d="M17 14v5H5V7h5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z"/><path d="M8.5 12h2l1-2 1.5 4 1-2h1.5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+<symbol id="i-helmet" viewBox="0 0 24 24"><path d="M4 17h16"/><path d="M5 17v-3a7 7 0 0 1 14 0v3"/><path d="M10 7.5V11M14 7.5V11"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m15 5 4 4L9 19H5v-4L15 5Z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4V5Z"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5"/><path d="M5 10.5h8M5 13.5h8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 4v4M12 16v4M4 12h4M16 12h4M6.5 6.5l2.5 2.5M15 15l2.5 2.5M17.5 6.5 15 9M9 15l-2.5 2.5"/></symbol>
+</defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Lupa, início">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="var(--g)"/><path d="M14 5.2v6.6" stroke="var(--g-ink)" stroke-width="3.2" stroke-linecap="round"/><circle cx="14" cy="17.2" r="5" fill="none" stroke="var(--g-ink)" stroke-width="2.8"/></svg>
+      lupa
+    </a>
+    <div class="links">
+      <a href="#top" data-i="nJobs">Ofertas</a>
+      <a href="#remoto" data-i="nRemote">Remoto</a>
+      <a href="#areas" data-i="nAreas">Áreas</a>
+      <a href="#empresas" data-i="nEmp">Para empresas</a>
+    </div>
+    <div class="navr">
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" id="lpt" aria-pressed="true">PT</button>
+        <button type="button" id="len" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn q login" href="#alerta" data-i="nLogin">Entrar</a>
+      <a class="btn p post" href="#empresas" data-i="nPost">Publicar oferta</a>
+      <button class="btn s menu" type="button" id="mb" aria-expanded="false" aria-controls="mm" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="mm" id="mm" hidden><a href="#top" data-i="nJobs2">Ofertas</a><a href="#remoto" data-i="nRemote2">Remoto</a><a href="#areas" data-i="nAreas2">Áreas</a><a href="#empresas" data-i="nEmp2">Para empresas</a><a href="#empresas" data-i="nPost2">Publicar oferta</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-i="h1">O trabalho certo, visto de perto.</h1>
+      <p class="lede" data-i="lede">Ofertas de Portugal e remotas de todo o mundo numa só pesquisa. Cada uma mostra o salário, de onde vem e há quanto tempo foi publicada.</p>
+      <form class="search" id="sf" role="search">
+        <div class="field"><svg class="i"><use href="#i-search"/></svg><div style="flex:1"><label for="q" data-i="lWhat">O quê</label><input id="q" autocomplete="off" placeholder="Função, empresa ou competência"></div></div>
+        <div class="sep"></div>
+        <div class="field"><svg class="i"><use href="#i-pin"/></svg><div style="flex:1"><label for="w" data-i="lWhere">Onde</label><input id="w" autocomplete="off" placeholder="Cidade, distrito ou remoto"></div></div>
+        <button class="btn p" type="submit"><svg class="i"><use href="#i-search"/></svg><span data-i="bSearch">Procurar ofertas</span></button>
+      </form>
+      <div class="chips" id="chips" aria-label="Filtros rápidos"></div>
+      <div class="trust">
+        <span><svg class="i"><use href="#i-check"/></svg><span data-i="t1">Salário à vista</span></span>
+        <span><svg class="i"><use href="#i-check"/></svg><span data-i="t2">Fonte sempre indicada</span></span>
+        <span><svg class="i"><use href="#i-check"/></svg><span data-i="t3">Sem duplicados</span></span>
+      </div>
+    </div>
+    <div>
+      <div class="panel" id="panel">
+        <div class="phead"><span><b id="count">8</b> <span data-i="pRes">ofertas</span> <span class="tag" style="margin-left:6px" data-i="pEx">Exemplo</span></span>
+          <label><span class="sr-only" style="position:absolute;left:-9999px">Ordenar</span><select id="sort"><option value="new" data-i="oNew">Mais recentes</option><option value="sal" data-i="oSal">Maior salário</option></select></label></div>
+        <div class="list" id="list" role="listbox" aria-label="Resultados"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+      <p class="sample" data-i="sample">Ofertas, empresas e salários de exemplo, para mostrar como o Lupa funciona.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="background:var(--sf)">
+  <div class="wrap">
+    <div class="sechead"><div><h2 data-i="aH">Cada oferta diz-lhe o que importa antes do clique.</h2><p data-i="aP">Nada de "salário competitivo" nem anúncios repetidos. O Lupa organiza a mesma informação em todas as ofertas, venham de onde vierem.</p></div></div>
+    <div class="anat">
+      <article class="ocard" aria-label="Exemplo de oferta">
+        <div class="dco"><div class="mono" style="background:#3a5bd9">N</div><div><h3>Product Designer Sénior</h3><div class="muted" style="font-size:14px">Nórdica Labs · Remoto, Europa</div></div><span class="hl" data-p="3" style="margin-left:auto;font-size:13px;color:var(--ink3);padding:2px 6px">há 1 dia</span></div>
+        <div class="hl" data-p="1" style="padding:12px 14px;background:var(--sf);border-radius:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="muted" style="font-size:14px">Salário anual bruto</span><span class="sal" style="font-size:20px">58 000–72 000 €/ano</span></div>
+        <div class="hl src" data-p="2"><svg class="i"><use href="#i-link"/></svg><div>Via Remotive<small>Candidatura no site de origem. O Lupa indica sempre a fonte.</small></div></div>
+        <div class="hl src" data-p="4"><svg class="i"><use href="#i-layers"/></svg><div>Também publicada no Jooble<small>2 anúncios iguais agrupados numa só oferta.</small></div></div>
+      </article>
+      <div class="points" id="points">
+        <div class="pt" tabindex="0" data-p="1"><div class="n"><svg class="i" style="width:15px;height:15px"><use href="#i-euro"/></svg></div><div><h3 data-i="p1h">Salário ou aviso claro</h3><p data-i="p1p">Mostramos o intervalo sempre que existe. Quando a empresa não o indica, dizemos isso mesmo, e pode filtrar só ofertas com salário.</p></div></div>
+        <div class="pt" tabindex="0" data-p="2"><div class="n"><svg class="i" style="width:15px;height:15px"><use href="#i-link"/></svg></div><div><h3 data-i="p2h">Origem indicada</h3><p data-i="p2p">Ofertas publicadas no Lupa levam o selo de verificada. As restantes dizem de onde vêm e levam-no ao anúncio original.</p></div></div>
+        <div class="pt" tabindex="0" data-p="3"><div class="n"><svg class="i" style="width:15px;height:15px"><use href="#i-clock"/></svg></div><div><h3 data-i="p3h">Data real</h3><p data-i="p3p">A data é a da publicação original, não a da última cópia. Ofertas que saem da fonte saem do Lupa.</p></div></div>
+        <div class="pt" tabindex="0" data-p="4"><div class="n"><svg class="i" style="width:15px;height:15px"><use href="#i-layers"/></svg></div><div><h3 data-i="p4h">Uma oferta, um lugar</h3><p data-i="p4p">Se a mesma vaga aparece em várias fontes, vê-a uma vez, com todas as origens listadas.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="areas">
+  <div class="wrap">
+    <div class="sechead"><div><h2 data-i="cH">Para todo o tipo de trabalho.</h2><p data-i="cP">Do primeiro emprego à direção, por turnos ou remoto. Escolha uma área para começar.</p></div><a class="btn s" href="#top" data-i="cAll">Ver todas as ofertas</a></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="band" id="remoto" style="background:var(--sf)">
+  <div class="wrap tz">
+    <div>
+      <h2 data-i="rH">Remoto, sem adivinhar fusos horários.</h2>
+      <p class="muted" style="font-size:17px;margin-top:14px;max-width:44ch" data-i="rP">As ofertas remotas dizem em que fusos aceitam pessoas e de que países podem contratar. Veja quanto do seu dia coincide com a equipa antes de se candidatar.</p>
+      <ul style="list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;color:var(--ink2)">
+        <li style="display:flex;gap:10px"><svg class="i" style="color:var(--g-text);margin-top:3px"><use href="#i-check"/></svg><span data-i="r1">Filtro por horas em comum com o seu fuso</span></li>
+        <li style="display:flex;gap:10px"><svg class="i" style="color:var(--g-text);margin-top:3px"><use href="#i-check"/></svg><span data-i="r2">Países onde a empresa pode contratar</span></li>
+        <li style="display:flex;gap:10px"><svg class="i" style="color:var(--g-text);margin-top:3px"><use href="#i-check"/></svg><span data-i="r3">Ofertas em português e em inglês</span></li>
+      </ul>
+    </div>
+    <div class="tzbox">
+      <div class="tzctl" id="tzctl" aria-label="O seu fuso"></div>
+      <div id="tzrows"></div>
+      <div class="scale"><span></span><div><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>24h</span></div></div>
+      <div class="tzout" id="tzout"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band emp" id="empresas">
+  <div class="wrap">
+    <div>
+      <h2 style="color:#fff" data-i="eH">Para empresas: publique numa tarde, contrate com ordem.</h2>
+      <p data-i="eP">Uma conta para a equipa, ofertas em português e inglês, e todos os candidatos num só quadro, por fases.</p>
+      <ul>
+        <li><svg class="i"><use href="#i-check"/></svg><span data-i="e1">Assistente de publicação em 5 passos, com pré-visualização</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span data-i="e2">Selo de oferta verificada e página da empresa</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span data-i="e3">Integração com o seu ATS prevista (Greenhouse, Lever, Teamtailor)</span></li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn p" href="#empresas" data-i="eB1">Publicar oferta</a><a class="btn s" href="#empresas" data-i="eB2">Falar com a equipa</a></div>
+    </div>
+    <div><div class="board" aria-label="Exemplo do quadro de candidatos">
+      <div class="col"><h3 class="kh"><span data-i="k1">Novas</span><span>3</span></h3>
+        <div class="cand"><span class="av" style="background:#3a5bd9">MS</span><b>Marta Silva</b><span>há 2 h</span></div>
+        <div class="cand"><span class="av" style="background:#b4553b">JC</span><b>João Costa</b><span>há 5 h</span></div>
+        <div class="cand"><span class="av" style="background:#6a4bb5">AF</span><b>Ana Ferreira</b><span>ontem</span></div></div>
+      <div class="col"><h3 class="kh"><span data-i="k2">Em análise</span><span>2</span></h3>
+        <div class="cand"><span class="av" style="background:#0b7a5c">RP</span><b>Rui Pinto</b><span>CV visto</span></div>
+        <div class="cand"><span class="av" style="background:#8a6a12">LM</span><b>Lia Moreira</b><span>2 notas</span></div></div>
+      <div class="col"><h3 class="kh"><span data-i="k3">Entrevista</span><span>1</span></h3>
+        <div class="cand"><span class="av" style="background:#c0396b">TS</span><b>Tiago Sousa</b><span>qui, 10:00</span></div></div>
+      <div class="col"><h3 class="kh"><span data-i="k4">Proposta</span><span>1</span></h3>
+        <div class="cand"><span class="av" style="background:#2c6e9b">BR</span><b>Beatriz Reis</b><span>enviada</span></div></div>
+    </div><p style="font-size:13px;color:#b9d3c8;margin-top:10px" data-i="kEx">Quadro e candidatos de exemplo.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sechead"><div><h2 data-i="sH">De onde vêm as ofertas.</h2><p data-i="sP">Só usamos fontes com autorização: publicação direta, APIs oficiais e parcerias. Cada oferta importada liga ao anúncio original.</p></div></div>
+    <div class="srcs">
+      <div class="sr"><h3 data-i="s1h">Publicadas no Lupa</h3><span class="st on" data-i="stOn">Base</span><p data-i="s1p">Empresas verificadas publicam e gerem as ofertas na própria conta.</p></div>
+      <div class="sr"><h3 data-i="s2h">Agregadores com API oficial</h3><span class="st next" data-i="stNext">Previsto</span><p data-i="s2p">Jooble e Careerjet, através dos programas de parceiros, sujeito a acordo.</p></div>
+      <div class="sr"><h3 data-i="s3h">Portais de trabalho remoto</h3><span class="st next" data-i="stNext2">Previsto</span><p data-i="s3p">Remotive e outros portais com API pública, nos termos de cada um e com atribuição.</p></div>
+      <div class="sr"><h3 data-i="s4h">Páginas de carreira das empresas</h3><span class="st next" data-i="stNext3">Previsto</span><p data-i="s4p">Integração prevista para empresas que usam Greenhouse, Lever ou Teamtailor.</p></div>
+    </div>
+    <p class="rule"><svg class="i"><use href="#i-shield"/></svg><span data-i="sRule">Não copiamos ofertas de sites sem autorização.</span></p>
+  </div>
+</section>
+
+<section class="band alert" id="alerta">
+  <div class="wrap">
+    <div><h2 data-i="lH">Receba as novas ofertas antes de toda a gente.</h2><p class="muted" style="font-size:17px;margin-top:14px;max-width:46ch" data-i="lP">Guarde uma pesquisa e escolha a frequência. Pode cancelar em qualquer email.</p></div>
+    <div>
+      <form class="aform" id="af" novalidate>
+        <label for="em" style="position:absolute;left:-9999px">Email</label>
+        <input id="em" type="email" placeholder="o.seu@email.pt" autocomplete="email">
+        <label for="fr" style="position:absolute;left:-9999px">Frequência</label>
+        <select id="fr"><option data-i="fD">Diário</option><option data-i="fW">Semanal</option></select>
+        <button class="btn p" type="submit" data-i="lB">Criar alerta</button>
+      </form>
+      <div id="amsg" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="var(--g)"/><path d="M14 5.2v6.6" stroke="var(--g-ink)" stroke-width="3.2" stroke-linecap="round"/><circle cx="14" cy="17.2" r="5" fill="none" stroke="var(--g-ink)" stroke-width="2.8"/></svg>lupa</a><p class="muted" style="font-size:14px;margin-top:12px;max-width:32ch" data-i="fTag">Emprego em Portugal e remoto no mundo, visto de perto.</p></div>
+    <div><h5 data-i="fc1">Candidatos</h5><ul><li><a href="#top" data-i="fl1">Procurar ofertas</a></li><li><a href="#remoto" data-i="fl2">Trabalho remoto</a></li><li><a href="#alerta" data-i="fl3">Alertas</a></li></ul></div>
+    <div><h5 data-i="fc2">Empresas</h5><ul><li><a href="#empresas" data-i="fl4">Publicar oferta</a></li><li><a href="#empresas" data-i="fl5">Integrações previstas</a></li><li><a href="#empresas" data-i="fl6">Falar com a equipa</a></li></ul></div>
+    <div><h5>Lupa</h5><ul><li><a href="#top" data-i="fl7">Fontes de ofertas</a></li><li><a href="#top" data-i="fl8">Privacidade</a></li><li><a href="#top" data-i="fl9">Termos</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Lupa</span><span data-i="fSample">Página de demonstração com conteúdo de exemplo.</span></div>
+</footer>
+
+<script>
+{
+const T={
+pt:{},
+en:{nJobs:"Jobs",nRemote:"Remote",nAreas:"Fields",nEmp:"For employers",nLogin:"Sign in",nPost:"Post a job",h1:"The right job, up close.",lede:"Jobs in Portugal and remote roles worldwide in one search. Each shows the salary, where it comes from and when it was posted.",lWhat:"What",lWhere:"Where",bSearch:"Search jobs",t1:"Salary up front",t2:"Source always shown",t3:"No duplicates",pRes:"jobs",pEx:"Sample",oNew:"Newest",oSal:"Highest salary",sample:"Sample jobs, companies and salaries, to show how Lupa works.",aH:"Every job tells you what matters before you click.",aP:"No \"competitive salary\", no repeated ads. Lupa lays out the same facts on every job, wherever it comes from.",p1h:"Salary, or a clear note",p1p:"We show the range whenever there is one. When the employer leaves it out, we say so, and you can filter to jobs with salary.",p2h:"Source shown",p2p:"Jobs posted on Lupa carry a verified badge. The rest say where they come from and take you to the original ad.",p3h:"Real date",p3p:"The date is the original posting date, not the latest copy. When a job leaves its source, it leaves Lupa.",p4h:"One job, one place",p4p:"If the same role appears on several sources, you see it once, with every source listed.",cH:"For every kind of work.",cP:"From first jobs to leadership, shift work or remote. Pick a field to start.",cAll:"See all jobs",rH:"Remote, without guessing time zones.",rP:"Remote jobs state which time zones they accept and which countries they can hire in. See how much of your day overlaps with the team before you apply.",r1:"Filter by hours shared with your time zone",r2:"Countries the company can hire in",r3:"Jobs in Portuguese and English",eH:"For employers: post in an afternoon, hire in order.",eP:"One account for the team, jobs in Portuguese and English, and every applicant on one board, by stage.",e1:"5-step posting wizard with preview",e2:"Verified job badge and company page",e3:"ATS integration planned (Greenhouse, Lever, Teamtailor)",eB1:"Post a job",eB2:"Talk to the team",k1:"New",k2:"Reviewing",k3:"Interview",k4:"Offer",sH:"Where the jobs come from.",sP:"We only use sources we are allowed to: direct posting, official APIs and partnerships. Every imported job links to the original ad.",s1h:"Posted on Lupa",s1p:"Verified companies post and manage jobs from their own account.",s2h:"Aggregators with official APIs",s2p:"Jooble and Careerjet, through their partner programmes, subject to agreement.",s3h:"Remote job boards",s3p:"Remotive and other boards with public APIs, under each one's terms and always credited.",s4h:"Company career pages",s4p:"Planned integration for companies using Greenhouse, Lever or Teamtailor.",stOn:"Core",stNext:"Planned",stNext2:"Planned",stNext3:"Planned",sRule:"We never copy jobs from sites without permission.",lH:"Get new jobs before everyone else.",lP:"Save a search and choose how often. Unsubscribe from any email.",fD:"Daily",fW:"Weekly",lB:"Create alert",fTag:"Jobs in Portugal and remote worldwide, up close.",fc1:"Job seekers",fc2:"Employers",fl1:"Search jobs",fl2:"Remote work",fl3:"Alerts",fl4:"Post a job",fl5:"Planned integrations",kEx:"Sample board and applicants.",nJobs2:"Jobs",nRemote2:"Remote",nAreas2:"Fields",nEmp2:"For employers",nPost2:"Post a job",fl6:"Talk to the team",fl7:"Job sources",fl8:"Privacy",fl9:"Terms",fSample:"Demo page with sample content."}};
+const PH={pt:["Função, empresa ou competência","Cidade, distrito ou remoto"],en:["Role, company or skill","City, region or remote"]};
+document.querySelectorAll('[data-i]').forEach(e=>T.pt[e.dataset.i]=e.textContent);
+let L='pt';
+const S={pt:{v:"Verificada",lupa:"Publicada no Lupa",via:"Via ",also:"Também em ",grp:" anúncios iguais agrupados",no:"Salário não indicado",apply:"Candidatar já",applyAt:"Candidatar em ",save:"Guardar",saved:"Guardada",loc:"Local",reg:"Regime",con:"Contrato",sal:"Salário",none:"Sem resultados para esta pesquisa",noneP:"Experimente outra cidade, retire um filtro ou crie um alerta.",clear:"Limpar filtros",ago:"há ",today:"hoje",tzYou:"O seu fuso",tzOut:(n,c)=>`<b>${n} h</b> do seu dia de trabalho coincidem com ${c}.`,tzNone:c=>`Nenhuma hora de trabalho em comum com ${c}.`,teamLis:"a equipa em Lisboa",chips:["Remoto","Lisboa","Porto","Part-time","Primeiro emprego","Com salário"],cats:["Saúde","Tecnologia","Hotelaria e turismo","Indústria e técnicos","Logística e armazém","Comércio e retalho","Contabilidade e finanças","Educação e formação","Construção","Design e criativo","Apoio ao cliente","Primeiro emprego"],ok:"Alerta criado. Nesta demonstração nenhum email é enviado.",bad:"Escreva um email válido, por exemplo nome@exemplo.pt."},
+en:{v:"Verified",lupa:"Posted on Lupa",via:"Via ",also:"Also on ",grp:" identical ads grouped",no:"Salary not given",apply:"Apply now",applyAt:"Apply on ",save:"Save",saved:"Saved",loc:"Location",reg:"Work mode",con:"Contract",sal:"Salary",none:"No results for this search",noneP:"Try another city, remove a filter or create an alert.",clear:"Clear filters",ago:"",today:"today",tzYou:"Your time zone",tzOut:(n,c)=>`<b>${n} h</b> of your working day overlap with ${c}.`,tzNone:c=>`No working hours in common with ${c}.`,teamLis:"the team in Lisbon",chips:["Remote","Lisbon","Porto","Part-time","First job","With salary"],cats:["Health","Technology","Hospitality and tourism","Industry and trades","Logistics and warehouse","Retail","Accounting and finance","Education and training","Construction","Design and creative","Customer support","First job"],ok:"Alert created. No email is sent in this demo.",bad:"Enter a valid email, for example name@example.com."}};
+const icons=["i-heart","i-code","i-bed","i-bolt","i-box","i-bag","i-calc","i-book","i-helmet","i-pen","i-chat","i-spark"];
+const J=[
+{id:1,d:["Unidade de cuidados intensivos com 12 camas. Equipa de 30 enfermeiros, turnos rotativos de 8 horas.", "12-bed intensive care unit. Team of 30 nurses, rotating 8-hour shifts."],rq:[["Cédula da Ordem dos Enfermeiros", "2 anos em cuidados intensivos ou urgência"], ["Portuguese nursing licence", "2 years in ICU or emergency care"]],t:"Enfermeiro/a de Cuidados Intensivos",tEn:"ICU Nurse",co:"Hospital Atlântico",c:"#2c6e9b",loc:"Porto",reg:["Presencial, turnos","On-site, shifts"],con:["Sem termo","Permanent"],sal:[1650,2100,"m"],src:"lupa",h:3,tags:["saúde","turnos"],first:0},
+{id:2,d:["Desenhar o produto de pagamentos para PME em 6 países, com uma equipa de produto de 9 pessoas.", "Design the payments product for SMEs in 6 countries, in a product team of 9."],rq:[["5+ anos em produto digital", "Inglês fluente, portefólio"], ["5+ years in digital product", "Fluent English, portfolio"]],t:"Product Designer Sénior",tEn:"Senior Product Designer",co:"Nórdica Labs",c:"#3a5bd9",loc:"Remoto, Europa",reg:["Remoto, UTC−1 a +3","Remote, UTC−1 to +3"],con:["Sem termo","Permanent"],sal:[58000,72000,"y"],src:"Remotive",also:"Jooble",dup:2,h:24,tags:["design","figma","remoto"],tz:[-1,3],first:0},
+{id:3,d:["Check-in e check-out, reservas e apoio a hóspedes num hotel de 40 quartos junto ao rio.", "Check-in, check-out, bookings and guest support in a 40-room riverside hotel."],rq:[["Português e inglês", "Disponibilidade aos fins de semana"], ["Portuguese and English", "Weekend availability"]],t:"Rececionista de Hotel (PT/EN)",tEn:"Hotel Receptionist (PT/EN)",co:"Casa do Rio Hotel",c:"#b4553b",loc:"Lisboa",reg:["Presencial","On-site"],con:["Part-time, 6 meses","Part-time, 6 months"],sal:null,src:"Careerjet",h:48,tags:["hotelaria","turismo","part-time"],first:1},
+{id:4,d:["Manutenção elétrica de linhas de produção e quadros industriais.", "Electrical maintenance of production lines and industrial panels."],rq:[["Curso profissional de eletricidade", "Leitura de esquemas elétricos"], ["Vocational electrical training", "Reading wiring diagrams"]],t:"Eletricista Industrial",tEn:"Industrial Electrician",co:"Metalúrgica Vouga",c:"#8a6a12",loc:"Aveiro",reg:["Presencial","On-site"],con:["Sem termo","Permanent"],sal:[1300,1600,"m"],src:"lupa",h:5,tags:["indústria","técnico"],first:0},
+{id:5,d:["Lançamentos contabilísticos, reconciliações e apoio ao fecho mensal de 25 clientes.", "Bookkeeping, reconciliations and month-end support for 25 clients."],rq:[["Licenciatura em contabilidade ou gestão", "Primavera ou PHC"], ["Degree in accounting or management", "Primavera or PHC"]],t:"Técnico/a de Contabilidade",tEn:"Accounting Technician",co:"Gesconta",c:"#0b7a5c",loc:"Braga",reg:["Híbrido, 3 dias","Hybrid, 3 days"],con:["Termo certo, 12 meses","Fixed term, 12 months"],sal:[1400,1800,"m"],src:"Teamtailor",h:96,tags:["contabilidade","finanças"],first:0},
+{id:6,d:["Receção, arrumação e preparação de encomendas num armazém de distribuição.", "Receiving, storing and picking orders in a distribution warehouse."],rq:[["Sem experiência obrigatória, formação dada", "Carta de empilhador é uma vantagem"], ["No experience required, training provided", "Forklift licence is a plus"]],t:"Operador/a de Armazém",tEn:"Warehouse Operator",co:"LogiNorte",c:"#6a4bb5",loc:"Maia, Porto",reg:["Presencial, turnos","On-site, shifts"],con:["Sem termo","Permanent"],sal:[920,1050,"m"],src:"lupa",h:1,tags:["logística","armazém","turnos"],first:1},
+{id:7,d:["Acompanhar 60 clientes empresariais na Europa, do arranque à renovação.", "Look after 60 business customers in Europe, from onboarding to renewal."],rq:[["Inglês fluente", "2 anos em apoio ou sucesso de cliente"], ["Fluent English", "2 years in support or customer success"]],t:"Customer Success Manager (EN)",tEn:"Customer Success Manager",co:"Fernway",c:"#c0396b",loc:"Remoto, Europa",reg:["Remoto, UTC 0 a +2","Remote, UTC 0 to +2"],con:["Sem termo","Permanent"],sal:[45000,55000,"y"],src:"Jooble",h:6,tags:["apoio ao cliente","inglês","remoto"],tz:[0,2],first:0},
+{id:8,d:["Atendimento, caixa e reposição numa livraria independente no centro.", "Customer service, till and restocking in an independent bookshop in the centre."],rq:[["Primeiro emprego bem-vindo", "Gosto por livros"], ["First job welcome", "A love of books"]],t:"Assistente de Loja",tEn:"Shop Assistant",co:"Livraria Ponte",c:"#3d7a3a",loc:"Coimbra",reg:["Presencial","On-site"],con:["Part-time","Part-time"],sal:[870,870,"m"],src:"lupa",h:30,tags:["comércio","retalho","part-time"],first:1}];
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,L==='pt'?'\u202f':',');
+const salTxt=s=>!s?null:(s[0]===s[1]?fmt(s[0]):fmt(s[0])+'–'+fmt(s[1]))+' €'+(s[2]==='m'?(L==='pt'?'/mês':'/mo'):(L==='pt'?'/ano':'/yr'));
+const age=h=>{const x=S[L];if(h<2)return x.today;if(h<24)return x.ago+h+' h'+(L==='en'?' ago':'');const d=Math.round(h/24);return L==='pt'?`há ${d} dia${d>1?'s':''}`:`${d} day${d>1?'s':''} ago`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let chips=new Set(),sel=1,saved=new Set();
+const chipKeys=["remote","lisboa","porto","part","first","sal"];
+const $=id=>document.getElementById(id);
+const DET=document.getElementById('detail');
+function match(j){
+ const q=norm($('q').value.trim()),w=norm($('w').value.trim());
+ const hay=norm([j.t,j.tEn,j.co,...j.tags].join(' '));
+ if(q&&!q.split(/\s+/).every(p=>hay.includes(p)))return false;
+ if(w&&!norm(j.loc).includes(w)&&!(w.startsWith('remot')&&j.tz))return false;
+ for(const c of chips){
+  if(c==='remote'&&!j.tz)return false;
+  if(c==='lisboa'&&!norm(j.loc).includes('lisboa'))return false;
+  if(c==='porto'&&!norm(j.loc).includes('porto'))return false;
+  if(c==='part'&&!j.tags.includes('part-time'))return false;
+  if(c==='first'&&!j.first)return false;
+  if(c==='sal'&&!j.sal)return false;}
+ return true}
+function render(){
+ let r=J.filter(match);
+ r.sort($('sort').value==='sal'?(a,b)=>((b.sal?b.sal[1]*(b.sal[2]==='m'?14:1):0)-(a.sal?a.sal[1]*(a.sal[2]==='m'?14:1):0)):(a,b)=>a.h-b.h);
+ $('count').textContent=r.length;
+ $('panel').appendChild(DET);
+ if(!r.find(j=>j.id===sel)&&r.length)sel=r[0].id;
+ $('list').innerHTML=r.length?r.map(j=>{const s=salTxt(j.sal);return `<button class="job" role="option" aria-selected="${j.id===sel}" data-id="${j.id}"><div class="t">${esc(L==='pt'?j.t:j.tEn)}</div><div class="c">${esc(j.co)} · ${esc(j.loc)}</div><div class="row">${s?`<span class="sal">${s}</span>`:`<span class="nosal">${S[L].no}</span>`}${j.src==='lupa'?`<span class="tag v"><svg class="i"><use href="#i-check"/></svg>${S[L].v}</span>`:`<span class="tag">${S[L].via}${esc(j.src)}</span>`}</div><span class="age">${age(j.h)}</span></button>`}).join(''):`<div class="empty"><b>${S[L].none}</b>${S[L].noneP}<div style="margin-top:14px"><button class="btn s" type="button" id="clr">${S[L].clear}</button></div></div>`;
+ const c=$('clr');if(c)c.onclick=()=>{chips.clear();$('q').value='';$('w').value='';drawChips();render()};
+ detail(r.find(j=>j.id===sel));
+ const d=DET,mob=matchMedia('(max-width:720px)').matches,sb=document.querySelector(`.job[aria-selected="true"]`);
+ if(mob&&sb){sb.after(d);const idx=r.findIndex(j=>j.id===sel);if(idx>3)$('list').classList.add('all')}else if(d.parentNode!==$('panel'))$('panel').appendChild(d);
+ if(r.length>4&&!$('list').querySelector('.more')){const m=document.createElement('button');m.type='button';m.className='more';m.textContent=(L==='pt'?'Ver as ':'See all ')+r.length+(L==='pt'?' ofertas':' jobs');m.onclick=()=>$('list').classList.add('all');$('list').appendChild(m)}}
+function detail(j){
+ const d=DET;
+ if(!j){d.innerHTML='';d.hidden=true;return}d.hidden=false;
+ const x=S[L],s=salTxt(j.sal),lupa=j.src==='lupa',sv=saved.has(j.id);
+ d.innerHTML=`<div class="dco"><div class="mono" style="background:${j.c}">${esc(j.co[0])}</div><div><h3>${esc(L==='pt'?j.t:j.tEn)}</h3><div class="muted" style="font-size:14px">${esc(j.co)} · ${age(j.h)}</div></div></div>
+ <dl class="facts" style="margin:0"><div><dt>${x.sal}</dt><dd>${s?s:`<span class="nosal" style="font-weight:500">${x.no}</span>`}</dd></div><div><dt>${x.loc}</dt><dd>${esc(j.loc)}</dd></div><div><dt>${x.reg}</dt><dd>${esc(j.reg[L==='pt'?0:1])}</dd></div><div><dt>${x.con}</dt><dd>${esc(j.con[L==='pt'?0:1])}</dd></div></dl>
+ <div class="src"><svg class="i"><use href="#${lupa?'i-shield':'i-link'}"/></svg><div>${lupa?`${x.lupa} · ${x.v}`:x.via+esc(j.src)}${j.also?`<small>${x.also}${esc(j.also)} · ${j.dup}${x.grp}</small>`:''}</div></div>
+ <div class="ex"><p>${esc(j.d[L==='pt'?0:1])}</p><ul>${j.rq[L==='pt'?0:1].map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px">${j.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+ <div class="dact"><button class="btn p" type="button">${lupa?x.apply:x.applyAt+esc(j.src)}${lupa?'':'<svg class="i"><use href="#i-out"/></svg>'}</button><button class="btn s save" type="button" aria-pressed="${sv}" id="sv"><svg class="i"><use href="#i-bookmark"/></svg>${sv?x.saved:x.save}</button></div>`;
+ $('sv').onclick=()=>{saved.has(j.id)?saved.delete(j.id):saved.add(j.id);detail(j)};}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.job');if(!b)return;if(+b.dataset.id===sel&&matchMedia('(max-width:720px)').matches)return;sel=+b.dataset.id;const d=DET;d.classList.add('fade');setTimeout(()=>{render();d.classList.remove('fade')},140)});
+$('list').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();const bs=[...document.querySelectorAll('.job')];const i=bs.findIndex(b=>+b.dataset.id===sel);const n=bs[Math.max(0,Math.min(bs.length-1,i+(e.key==='ArrowDown'?1:-1)))];if(n){sel=+n.dataset.id;render();document.querySelector(`.job[data-id="${sel}"]`).focus()}});
+function drawChips(){$('chips').innerHTML=S[L].chips.map((c,i)=>`<button type="button" class="chip" aria-pressed="${chips.has(chipKeys[i])}" data-k="${chipKeys[i]}">${c}</button>`).join('')}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;chips.has(k)?chips.delete(k):chips.add(k);drawChips();render()});
+$('sf').addEventListener('submit',e=>{e.preventDefault();render();$('panel').scrollIntoView({block:'nearest',behavior:'smooth'})});
+$('q').addEventListener('input',render);$('w').addEventListener('input',render);$('sort').addEventListener('change',render);
+function drawCats(){$('cats').innerHTML=S[L].cats.map((c,i)=>`<a class="cat" href="#top" data-c="${i}"><svg class="i"><use href="#${icons[i]}"/></svg>${c}<span><svg class="i"><use href="#i-arrow"/></svg></span></a>`).join('')}
+$('cats').addEventListener('click',e=>{const a=e.target.closest('.cat');if(!a)return;const map=["saude","design figma tecnologia","hotelaria","industria","logistica","comercio","contabilidade","educacao","construcao","design","apoio","first"];const v=map[a.dataset.c];chips.clear();if(v==='first'){chips.add('first');$('q').value=''}else{$('q').value=['saude','hotelaria','industria','logistica','comercio','contabilidade','design','apoio'].includes(v.split(' ')[0])?v.split(' ')[0]:''}$('w').value='';drawChips();render()});
+// time zones
+const Z=[["Nova Iorque","New York",-5],["São Paulo","São Paulo",-3],["Lisboa","Lisbon",0],["Berlim","Berlin",1],["Dubai","Dubai",4]];
+let me=1;
+function tz(){
+ $('tzctl').innerHTML=`<span class="muted" style="font-size:13px;align-self:center;margin-right:4px">${S[L].tzYou}</span>`+Z.map((z,i)=>`<button type="button" class="chip" aria-pressed="${i===me}" data-z="${i}">${z[L==='pt'?0:1]}</button>`).join('');
+ const off=Z[me][2],ws=9-off,we=18-off; // your 9-18 in UTC
+ const lis=[9,18];const o0=Math.max(ws,lis[0]),o1=Math.min(we,lis[1]);
+ const seg=(a,b,cls)=>{a=((a%24)+24)%24;let len=b-(b>a?a:a-24);const out=[];if(a+len<=24)out.push([a,len]);else{out.push([a,24-a]);out.push([0,a+len-24])}return out.map(([s,l])=>`<i class="${cls}" style="left:${s/24*100}%;width:${l/24*100}%"></i>`).join('')};
+ const rows=[[S[L].tzYou+`<small>${Z[me][L==='pt'?0:1]} · 9h–18h</small>`,seg(9,18,'')+(o1>o0?seg(o0+off,o1+off,'ov'):'')],[(L==='pt'?'Equipa':'Team')+`<small>${L==='pt'?'Lisboa':'Lisbon'} · 9h–18h</small>`,'']];
+ // rows in the viewer's local time
+ const teamLocalStart=9+off,teamLocalEnd=18+off;
+ rows[1][1]=seg(teamLocalStart,teamLocalEnd,'')+(o1>o0?seg(o0+off,o1+off,'ov'):'');
+ $('tzrows').innerHTML=rows.map(r=>`<div class="tzrow"><div class="nm">${r[0]}</div><div class="bar">${r[1]}</div></div>`).join('');
+ const n=Math.max(0,o1-o0);$('tzout').innerHTML=n?S[L].tzOut(n,S[L].teamLis):S[L].tzNone(S[L].teamLis);}
+$('tzctl').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;me=+b.dataset.z;tz()});
+// anatomy highlight
+document.querySelectorAll('.pt').forEach(p=>{const on=v=>document.querySelectorAll(`.hl[data-p="${p.dataset.p}"]`).forEach(h=>h.classList.toggle('on',v));p.addEventListener('mouseenter',()=>on(true));p.addEventListener('mouseleave',()=>on(false));p.addEventListener('focus',()=>on(true));p.addEventListener('blur',()=>on(false))});
+// alert form
+$('af').addEventListener('submit',e=>{e.preventDefault();const v=$('em').value.trim();$('amsg').innerHTML=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?`<p class="ok"><svg class="i"><use href="#i-check"/></svg>${S[L].ok}</p>`:`<p class="err">${S[L].bad}</p>`});
+// language
+function setLang(l){L=l;document.documentElement.lang=l==='pt'?'pt-PT':'en';$('lpt').setAttribute('aria-pressed',l==='pt');$('len').setAttribute('aria-pressed',l==='en');document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(v!=null)e.textContent=v});$('q').placeholder=PH[l][0];$('w').placeholder=PH[l][1];drawChips();drawCats();render();tz();$('amsg').innerHTML=''}
+$('mb').onclick=()=>{const o=$('mm').hidden;$('mm').hidden=!o;$('mb').setAttribute('aria-expanded',o)};$('mm').addEventListener('click',e=>{if(e.target.closest('a')){$('mm').hidden=true;$('mb').setAttribute('aria-expanded','false')}});
+addEventListener('resize',()=>{clearTimeout(window.__r);window.__r=setTimeout(render,150)});
+$('lpt').onclick=()=>setLang('pt');$('len').onclick=()=>setLang('en');
+drawChips();drawCats();render();tz();
+}
+</script>
+</body></html>

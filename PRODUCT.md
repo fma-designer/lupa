@@ -40,6 +40,8 @@ Lupa looks closer than the big portals: salary shown or explicitly marked as not
 
 ## Brand Commitments
 
+- BINDING (2026-11-30): the owner has an existing Lupa brand and screen designs. Follow them: logo design/lupa-logo.svg (wordmark #1d3049, lens mark #0069ff), hero blue #0069ff, page gray #f2f3f7, footer #1a202c, Poppins headings/buttons + Roboto body, their nav (Empregos, Casas, Automóveis, Viagens, Cursos), their Home / results / job detail layouts, workers illustration on blue. Reference build: design/lupa-prototipo.html. Earlier proposals below are superseded.
+
 - Name: Lupa (Portuguese for magnifying glass). No existing logo or visual identity; the owner asked for a brand to be created. A first identity proposal (orange lens, Familjen Grotesk + Inter, white ground) was rejected by the owner as too generic and not premium enough; any new identity must feel distinctly premium and specific to Lupa.
 - Standing preference (owner's choice on 2026-11-30): the category standard played straight at premium craft ("Clássico premium"). Craft bar: LinkedIn Jobs and Welcome to the Jungle. No themed or costume worlds.
 

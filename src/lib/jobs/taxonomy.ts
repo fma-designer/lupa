@@ -37,9 +37,9 @@ export const catName = (id: string, locale: string) => {
 export function guessCategory(text: string): string {
   const t = text.toLowerCase();
   const rules: [RegExp, string][] = [
-    [/software|developer|engineer.*(software|data|backend|frontend)|devops|data|programm|it\b|qa|sysadmin|cloud/, "it"],
-    [/design|marketing|seo|content|copywrit|brand|social media/, "design-marketing"],
     [/sales|business development|account exec|vertrieb/, "comercial"],
+    [/software|developer|engineer.*(software|data|backend|frontend)|devops|data|programm|\bit\b|\bqa\b|sysadmin|cloud/, "it"],
+    [/design|marketing|seo|content|copywrit|brand|social media/, "design-marketing"],
     [/support|customer|success|service/, "apoio-cliente"],
     [/finance|accounting|account|tax|controll/, "financas"],
     [/hr|human resources|recruit|people|talent/, "rh"],

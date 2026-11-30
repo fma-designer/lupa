@@ -1,6 +1,7 @@
 import type { Job, JobQuery } from "./types";
 import { sampleJobs } from "./sample";
-import { fromArbeitnow, fromJobicy, fromRemotive } from "./sources";
+import { unstable_cache } from "next/cache";
+import { fromArbeitnow, fromJobicy, fromRemotive, REVALIDATE } from "./sources";
 import { supabasePublic } from "../supabase/server";
 
 export const PER_PAGE = 10;
@@ -53,8 +54,25 @@ function dedupe(jobs: Job[]) {
   });
 }
 
+/** An empty result (feed down) is not cached, so the next visit tries again. */
+const cached = (name: string, fn: () => Promise<Job[]>) =>
+  unstable_cache(
+    async () => {
+      const jobs = await fn();
+      if (!jobs.length) throw new Error(`${name}: empty`);
+      return jobs;
+    },
+    ["feed", name],
+    { revalidate: REVALIDATE, tags: ["feeds"] },
+  )().catch(() => [] as Job[]);
+
 export async function allJobs(): Promise<Job[]> {
-  const [lupa, remotive, arbeitnow, jobicy] = await Promise.all([fromLupa(), fromRemotive(), fromArbeitnow(), fromJobicy()]);
+  const [lupa, remotive, arbeitnow, jobicy] = await Promise.all([
+    fromLupa(),
+    cached("remotive", fromRemotive),
+    cached("arbeitnow", fromArbeitnow),
+    cached("jobicy", fromJobicy),
+  ]);
   const jobs = dedupe([...lupa, ...(showExamples ? sampleJobs() : []), ...remotive, ...jobicy, ...arbeitnow]);
   return jobs.sort((a, b) => Number(b.featured ?? 0) - Number(a.featured ?? 0) || b.postedAt.localeCompare(a.postedAt));
 }

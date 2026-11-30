@@ -14,7 +14,7 @@ export const SOURCES: Record<Exclude<SourceId, "lupa" | "exemplo">, { name: stri
 };
 
 /** Six hours: these feeds ask for a few requests per day at most. */
-const REVALIDATE = 60 * 60 * 6;
+export const REVALIDATE = 60 * 60 * 6;
 const UA = { "User-Agent": "LupaJobs/1.0 (+https://lupa.pt/fontes)" };
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", "#39": "'" };
@@ -31,7 +31,7 @@ export function htmlToLines(html: string): string[] {
     .split("\n")
     .map((l) => l.replace(/\s+/g, " ").trim())
     .filter((l) => l && l !== "-")
-    .slice(0, 80);
+    .slice(0, 60);
 }
 
 const excerptOf = (lines: string[]) => {
@@ -39,9 +39,18 @@ const excerptOf = (lines: string[]) => {
   return first.length > 220 ? first.slice(0, 217).trimEnd() + "…" : first;
 };
 
+/** Any date string to ISO; falls back to now so one bad row never breaks the page. */
+export function isoDate(s: string | number | undefined) {
+  if (s === undefined || s === "") return new Date().toISOString();
+  let d = new Date(typeof s === "number" ? s : s);
+  if (Number.isNaN(d.getTime()) && typeof s === "string") d = new Date(s.replace(" ", "T") + "Z");
+  return Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+}
+
+/** Raw responses can exceed the 2 MB fetch cache, so we cache the mapped jobs instead (see index.ts). */
 async function getJson<T>(url: string): Promise<T | null> {
   try {
-    const r = await fetch(url, { headers: UA, next: { revalidate: REVALIDATE }, signal: AbortSignal.timeout(8000) });
+    const r = await fetch(url, { headers: UA, cache: "no-store", signal: AbortSignal.timeout(10000) });
     if (!r.ok) return null;
     return (await r.json()) as T;
   } catch {
@@ -65,7 +74,7 @@ export async function fromRemotive(): Promise<Job[]> {
       district: REMOTE,
       remote: true,
       category: guessCategory(`${j.category} ${j.title}`),
-      postedAt: new Date(j.publication_date).toISOString(),
+      postedAt: isoDate(j.publication_date),
       contract: j.job_type?.replace(/_/g, "-"),
       excerpt: excerptOf(body),
       body,
@@ -91,7 +100,7 @@ export async function fromArbeitnow(): Promise<Job[]> {
         district: REMOTE,
         remote: true,
         category: guessCategory(`${j.tags.join(" ")} ${j.title}`),
-        postedAt: new Date(j.created_at * 1000).toISOString(),
+        postedAt: isoDate(j.created_at * 1000),
         contract: j.job_types[0],
         excerpt: excerptOf(body),
         body,
@@ -117,7 +126,7 @@ export async function fromJobicy(): Promise<Job[]> {
       district: REMOTE,
       remote: true,
       category: guessCategory(`${(j.jobIndustry ?? []).join(" ")} ${j.jobTitle}`),
-      postedAt: new Date(j.pubDate.replace(" ", "T") + "Z").toISOString(),
+      postedAt: isoDate(j.pubDate),
       contract: j.jobType?.[0],
       salary: min > 0 ? { min, max: max > 0 ? max : undefined, currency: j.salaryCurrency || "USD", period: "year" } : undefined,
       excerpt: j.jobExcerpt ? htmlToLines(j.jobExcerpt).join(" ") : excerptOf(body),

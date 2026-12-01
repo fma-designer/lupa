@@ -13,7 +13,7 @@ export async function middleware(req: NextRequest) {
   if (pass && pathname !== "/acesso") {
     const ok = req.cookies.get(GATE_COOKIE)?.value === (await gateToken(pass));
     if (!ok) {
-      if (first === "api" || first === "auth" || /\.(xml|txt)$/.test(pathname)) return new NextResponse("Private", { status: 401 });
+      if (first === "api" || /\.(xml|txt)$/.test(pathname)) return new NextResponse("Private", { status: 401 });
       const to = new URL("/acesso", req.url);
       to.searchParams.set("next", pathname + search);
       return NextResponse.redirect(to);

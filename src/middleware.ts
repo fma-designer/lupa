@@ -1,11 +1,29 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { GATE_COOKIE, gateToken } from "./lib/gate";
 
 const LOCALES = ["pt", "en"];
 
 export async function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   const first = pathname.split("/")[1];
+
+  // Private preview gate (set SITE_PASSWORD in Vercel to turn it on).
+  const pass = process.env.SITE_PASSWORD;
+  if (pass && pathname !== "/acesso") {
+    const ok = req.cookies.get(GATE_COOKIE)?.value === (await gateToken(pass));
+    if (!ok) {
+      if (first === "api" || first === "auth" || /\.(xml|txt)$/.test(pathname)) return new NextResponse("Private", { status: 401 });
+      const to = new URL("/acesso", req.url);
+      to.searchParams.set("next", pathname + search);
+      return NextResponse.redirect(to);
+    }
+  }
+  if (pathname === "/acesso" || first === "api" || first === "auth" || /\.(xml|txt)$/.test(pathname)) {
+    const r = NextResponse.next();
+    if (pass) r.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return r;
+  }
 
   if (!LOCALES.includes(first)) {
     const en = /^en\b/i.test(req.headers.get("accept-language") ?? "") ? "en" : "pt";
@@ -31,9 +49,10 @@ export async function middleware(req: NextRequest) {
     });
     await sb.auth.getUser();
   }
+  if (pass) res.headers.set("X-Robots-Tag", "noindex, nofollow");
   return res;
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|auth|favicon.ico|robots.txt|sitemap.xml|.*\\.(?:svg|png|jpg|jpeg|webp|ico|txt|xml)$).*)"],
+  matcher: ["/((?!_next|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|webp|ico)$).*)"],
 };
